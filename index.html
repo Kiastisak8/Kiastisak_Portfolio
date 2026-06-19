@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creative Portfolio</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+        body { font-family: 'DM Sans', sans-serif; }
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+        .section { display: none; animation: fadeIn 0.5s ease 0.1s both; }
+        .section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes scaleIn { from { opacity: 0; scale: 0.95; } to { opacity: 1; scale: 1; } }
+        .nav-link.active { border-bottom: 2px solid #2c2c2c; }
+        .gallery-img { display: none; }
+        .gallery-img.active { display: block; animation: fadeIn 0.4s ease; }
+        .animate-up { animation: slideUp 0.6s ease backwards; }
+        .animate-up:nth-child(1) { animation-delay: 0.05s; }
+        .animate-up:nth-child(2) { animation-delay: 0.15s; }
+        .animate-up:nth-child(3) { animation-delay: 0.25s; }
+        .animate-up:nth-child(4) { animation-delay: 0.35s; }
+        .animate-up:nth-child(5) { animation-delay: 0.45s; }
+        .project-card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .project-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
+        .skill-tag { animation: scaleIn 0.4s ease backwards; }
+        .skill-tag:nth-child(1) { animation-delay: 0s; }
+        .skill-tag:nth-child(2) { animation-delay: 0.06s; }
+        .skill-tag:nth-child(3) { animation-delay: 0.12s; }
+        .skill-tag:nth-child(4) { animation-delay: 0.18s; }
+        .skill-tag:nth-child(5) { animation-delay: 0.24s; }
+        .skill-tag:nth-child(6) { animation-delay: 0.3s; }
+        .skill-tag:nth-child(7) { animation-delay: 0.36s; }
+        .skill-tag:nth-child(8) { animation-delay: 0.42s; }
+        .skill-tag:nth-child(9) { animation-delay: 0.48s; }
+        .skill-tag:nth-child(10) { animation-delay: 0.54s; }
+    </style>
+</head>
+<body class="min-h-screen w-full" style="background: rgb(232, 226, 218);">
+  <nav class="sticky top-0 z-50 backdrop-blur-md border-b border-black/5" style="background: rgba(232, 226, 218, 0.933);">
+   <div class="max-w-6xl mx-auto flex items-center justify-between px-6 py-4">
+    <span class="font-bold text-lg" style="color: rgb(44, 44, 44); font-weight: 700; font-size: 30px;">Portfolio</span>
+    <div class="hidden sm:flex gap-6">
+     <button class="nav-link active text-sm font-medium pb-1 transition" onclick="showSection('home')">Home</button> 
+     <button class="nav-link text-sm font-medium pb-1 transition" onclick="showSection('projects')">Portfolio</button> 
+     <button class="nav-link text-sm font-medium pb-1 transition" onclick="showSection('about')">About</button> 
+     <button class="nav-link text-sm font-medium pb-1 transition" onclick="showSection('skills')">Skills</button>
+    </div>
+    <button class="text-sm px-5 py-2 rounded-full font-medium transition hover:opacity-80" onclick="showSection('contact')" style="background: rgb(214, 236, 228); color: rgb(44, 44, 44);">Contact</button>
+   </div>
+  </nav>
+
+  <main class="max-w-6xl mx-auto px-6">
+   <section id="sec-home" class="section active">
+    <div class="flex flex-col items-center justify-center text-center min-h-[calc(100*min(var(--vh,1vh),1vh))]">
+     <h1 class="animate-up leading-tight max-w-4xl" style="color: rgb(26, 26, 26); font-weight: 900; font-size: 56px;">Kiastisak Yudyan</h1>
+     <img class="animate-up mt-6 w-64 h-64 object-cover rounded-full shadow-lg" loading="lazy" src="images/profile.jpg" alt="Profile Picture">
+     <p class="animate-up mt-8 max-w-md leading-relaxed" style="color: rgb(85, 85, 85);">I'm a Student of The Faculty of Business Computing. From Mahasarakham University I have a basic understanding of coding and am confident in my ability to communicate effectively with the team...</p>
+     <button class="animate-up mt-8 px-7 py-3 rounded-full font-medium text-sm transition hover:opacity-80 flex items-center gap-2" onclick="showSection('projects')" style="background: rgb(44, 44, 44); color: rgb(255, 255, 255);">ดูผลงาน →</button>
+    </div>
+   </section>
+
+   <section id="sec-projects" class="section">
+    <h2 class="text-center mt-12 mb-12" style="color: rgb(26, 26, 26); font-weight: 700; font-size: 24px;">ผลงานที่ผ่านมา</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto pb-12">
+     <div class="project-card rounded-2xl overflow-hidden shadow-md cursor-pointer" onclick="showProjectDetail(1)" style="background: rgb(255, 255, 255);">
+      <img class="w-full h-56 object-cover" loading="lazy" src="images/project1-thumb.png" alt="BagShopOnline">
+      <div class="p-6">
+       <h3 class="font-bold mb-2" style="color: rgb(26, 26, 26); font-size: 19px;">BagShopOnline : Prototype Platform</h3>
+       <p class="text-sm" style="color: rgb(119, 119, 119);">A Prototype Platform For BagShopOnline: A System for Ordering BagsOnline</p>
+       <span class="inline-block mt-3 px-3 py-1 rounded-full text-xs font-medium" style="background: rgba(212, 165, 116, 0.125); color: rgb(160, 120, 76);">Web Design</span>
+      </div>
+     </div>
+     <div class="project-card rounded-2xl overflow-hidden shadow-md cursor-pointer" onclick="showProjectDetail(2)" style="background: rgb(255, 255, 255);">
+      <img class="w-full h-56 object-cover" loading="lazy" src="images/project2-thumb.png" alt="Smart Clothes Rack">
+      <div class="p-6">
+       <h3 class="font-bold mb-2" style="color: rgb(26, 26, 26); font-size: 19px;">Smart Clothes Rack</h3>
+       <p class="text-sm" style="color: rgb(119, 119, 119);">Stores clothes with a rain sensor system and can be operated via a smartphone Suitable for forgetfulness.</p>
+       <span class="inline-block mt-3 px-3 py-1 rounded-full text-xs font-medium" style="background: rgba(99, 102, 241, 0.125); color: rgb(129, 140, 248);">IoT</span>
+      </div>
+     </div>
+    </div>
+   </section>
+
+   <section id="sec-project1" class="section">
+    <button class="flex items-center gap-2 mt-8 mb-8 text-sm font-medium opacity-60 hover:opacity-100 transition" onclick="showSection('projects')"><i data-lucide="arrow-left" class="w-4 h-4"></i> กลับไปหน้าผลงาน</button>
+    <h2 class="mb-4" style="color: rgb(26, 26, 26); font-weight: 700; font-size: 24px;">BagShopOnline : Prototype Platform</h2>
+    <p class="mb-8 leading-relaxed" style="color: rgb(85, 85, 85);">A Prototype Platform For BagShopOnline: A System for Ordering BagsOnline // Bootstrap 5 + Javascript + PHP + MySQL Project responsibilities: Find information and write front-end code, such as decorating the front of the house. Posting pictures and information. Check back-end data and prepare presentation documents.</p>
+    <div class="relative rounded-2xl overflow-hidden shadow-xl">
+     <div id="gallery-1" class="relative w-full" style="aspect-ratio:16/9">
+      <img class="gallery-img active absolute inset-0 w-full h-full object-cover" loading="lazy" src="images/project1-1.png" alt="Gallery 1">
+      <img class="gallery-img absolute inset-0 w-full h-full object-cover" loading="lazy" src="images/project1-2.png" alt="Gallery 2">
+      <img class="gallery-img absolute inset-0 w-full h-full object-cover" loading="lazy" src="images/project1-3.png" alt="Gallery 3">
+      <img class="gallery-img absolute inset-0 w-full h-full object-cover" loading="lazy" src="images/project1-4.png" alt="Gallery 4">
+      <img class="gallery-img absolute inset-0 w-full h-full object-cover" loading="lazy" src="images/project1-5.png" alt="Gallery 5">
+     </div>
+     <button class="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-black/40 hover:bg-black/70 rounded-full flex items-center justify-center text-white transition" onclick="slideGallery(1,-1)"><i data-lucide="chevron-left" class="w-5 h-5"></i></button> 
+     <button class="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-black/40 hover:bg-black/70 rounded-full flex items-center justify-center text-white transition" onclick="slideGallery(1,1)"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
+    </div>
+    <div id="gallery-1-dots" class="flex justify-center gap-2 mt-4"></div>
+   </section>
+
+   <section id="sec-project2" class="section">
+    <button class="flex items-center gap-2 mt-8 mb-8 text-sm font-medium opacity-60 hover:opacity-100 transition" onclick="showSection('projects')"><i data-lucide="arrow-left" class="w-4 h-4"></i> กลับไปหน้าผลงาน</button>
+    <h2 class="mb-4" style="color: rgb(26, 26, 26); font-weight: 700; font-size: 24px;">Smart Clothes Rack</h2>
+    <p class="mb-8 leading-relaxed" style="color: rgb(85, 85, 85);">Smart clothes rack: Stores clothes with a rain sensor system and can be operated via a smartphone Suitable forforgetfulness. // (C++) + Arduino IDE + Nodered + MySQL
+        Project Responsibilities: Find information about working on the project and design a working model. And prepare documents summarizing work details.</p>
+    <div class="relative rounded-2xl overflow-hidden shadow-xl">
+     <div id="gallery-2" class="relative w-full" style="aspect-ratio:16/9">
+      <img class="gallery-img active absolute inset-0 w-full h-full object-cover" loading="lazy" src="images/project2-1.png" alt="Gallery 1">
+      <img class="gallery-img absolute inset-0 w-full h-full object-cover" loading="lazy" src="images/project2-2.png" alt="Gallery 2">
+      <img class="gallery-img absolute inset-0 w-full h-full object-cover" loading="lazy" src="images/project2-3.png" alt="Gallery 3">
+      <img class="gallery-img absolute inset-0 w-full h-full object-cover" loading="lazy" src="images/project2-4.png" alt="Gallery 4">
+      <img class="gallery-img absolute inset-0 w-full h-full object-cover" loading="lazy" src="images/project2-5.png" alt="Gallery 5">
+     </div>
+     <button class="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-black/40 hover:bg-black/70 rounded-full flex items-center justify-center text-white transition" onclick="slideGallery(2,-1)"><i data-lucide="chevron-left" class="w-5 h-5"></i></button> 
+     <button class="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-black/40 hover:bg-black/70 rounded-full flex items-center justify-center text-white transition" onclick="slideGallery(2,1)"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
+    </div>
+    <div id="gallery-2-dots" class="flex justify-center gap-2 mt-4"></div>
+   </section>
+
+   <section id="sec-about" class="section">
+    <div class="flex flex-col md:flex-row items-start gap-12 py-12">
+     <img class="w-72 h-96 object-cover rounded-2xl shadow-xl" loading="lazy" src="images/about.png" alt="About Photo">
+     <div class="flex-1 space-y-5">
+      <h2 style="color: rgb(26, 26, 26); font-weight: 700; font-size: 24px;">เกี่ยวกับผม</h2>
+      <p style="color: rgb(85, 85, 85);">My name is Kiastisak Yudyan. I graduated with a degree in Business Computer from Mahasarakham University. As a recent graduate with no prior work experience, I am highly motivated and eager to learn. I am committed to developing my skills through any tasks assigned to me and applying the knowledge I have gained from my studies and other sources to contribute effectively to your company.</p>
+      <p style="color: rgb(85, 85, 85);">I have recently graduated and do not yet have formal work experience. However, during my studies, I developed a wide range of relevant skills, such as analytical thinking, communication, and interpersonal skills, as well as proficiency in Microsoft Excel, programming languages, databases, and SQL. In addition, I gained hands-on experience through internships, academic projects, and extracurricular activities.</p>
+      <p style="color: rgb(85, 85, 85);">One of the most important training programs I participated in was a course on Responsive Web Design and Development for Mobile Devices. This course provided me with a solid foundation in designing both websites and mobile applications. I am highly motivated to apply the skills and knowledge I have acquired effectively to contribute to your company.</p>
+      
+      <h3 class="font-bold mt-8 mb-4" style="color: rgb(26, 26, 26); font-size: 19px;">การศึกษา</h3>
+      <div class="space-y-4">
+       <div>
+        <p class="font-medium" style="color: rgb(26, 26, 26);">มหาวิทยาลัยมหาสารคาม</p>
+        <p class="text-sm" style="color: rgb(102, 102, 102);">หลักสูตรบริหารธุรกิจบัณฑิต สาขาวิชาคอมพิวเตอร์ธุรกิจ</p>
+        <p class="text-sm" style="color: rgb(153, 153, 153);">พ.ศ. 2562 - 2565</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+
+   <section id="sec-skills" class="section">
+    <h2 class="text-center mt-12 mb-12" style="color: rgb(26, 26, 26); font-weight: 700; font-size: 24px;">ทักษะและความเชี่ยวชาญ</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 pb-12">
+     <div>
+      <h3 class="font-bold mb-5" style="color: rgb(26, 26, 26); font-size: 19px;">Soft Skills</h3>
+      <div class="flex flex-wrap gap-3">
+       <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium" style="background: rgba(212, 165, 116, 0.125); color: rgb(160, 120, 76);">Communication</span>
+       <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium" style="background: rgba(16, 185, 129, 0.125); color: rgb(52, 211, 153);">Problem Solving</span>
+       <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium" style="background: rgba(6, 182, 212, 0.125); color: rgb(34, 211, 238);">Analytical and Critical Thinking</span>
+       <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium" style="background: rgba(245, 158, 11, 0.125); color: rgb(251, 191, 36);">Creativity</span>
+       <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium" style="background: rgba(139, 92, 246, 0.125); color: rgb(167, 139, 250);">Attention to Detail</span>
+       <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium" style="background: rgba(236, 72, 153, 0.125); color: rgb(244, 114, 182);">Adaptability</span>
+       <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium" style="background: rgba(99, 102, 241, 0.125); color: rgb(129, 140, 248);">Interpersonal Skills</span>
+      </div>
+     </div>
+     <div>
+      <h3 class="font-bold mb-5" style="color: rgb(26, 26, 26); font-size: 19px;">เครื่องมือที่ใช้</h3>
+      <div class="flex flex-wrap gap-3">
+       <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium" style="background: rgba(212, 165, 116, 0.125); color: rgb(160, 120, 76);">VS Code</span>
+       <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium" style="background: rgba(99, 102, 241, 0.125); color: rgb(129, 140, 248);">Canva</span>
+       <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium" style="background: rgba(59, 130, 246, 0.125); color: rgb(96, 165, 250);">Photoshop</span>
+       <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium" style="background: rgba(245, 158, 11, 0.125); color: rgb(251, 191, 36);">MySQL</span>
+       <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium" style="background: rgba(16, 185, 129, 0.125); color: rgb(52, 211, 115);">Microsoft 365</span>
+       <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium" style="background: rgba(236, 72, 153, 0.125); color: rgb(244, 114, 182);">HTML/CSS/PHP/JS</span>
+       <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium" style="background: rgba(6, 182, 212, 0.125); color: rgb(34, 211, 238);">Draw.io</span>
+       <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium" style="background: rgba(139, 92, 246, 0.125); color: rgb(167, 139, 250);">Git (Github)</span> 
+       <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium" style="background: rgba(245, 158, 11, 0.125); color: rgb(251, 191, 36);">Bootstrap 5</span>
+      </div>
+     </div>
+    </div>
+   </section>
+
+   <section id="sec-contact" class="section">
+    <h2 class="text-center mt-12 mb-12" style="color: rgb(26, 26, 26); font-weight: 700; font-size: 24px;">Contact</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-2xl mx-auto pb-12">
+     <div class="text-center p-8 rounded-2xl transition hover:-translate-y-1 shadow-sm" style="background: rgb(255, 255, 255);">
+      <i data-lucide="mail" class="w-8 h-8 mx-auto mb-4"></i>
+      <p class="text-sm mb-1" style="color: rgb(153, 153, 153);">Email</p>
+      <p class="font-medium" style="color: rgb(26, 26, 26);">kiastisakwork8@gmail.com</p>
+     </div>
+     <div class="text-center p-8 rounded-2xl transition hover:-translate-y-1 shadow-sm" style="background: rgb(255, 255, 255);">
+      <i data-lucide="phone" class="w-8 h-8 mx-auto mb-4"></i>
+      <p class="text-sm mb-1" style="color: rgb(153, 153, 153);">Phone</p>
+      <p class="font-medium" style="color: rgb(26, 26, 26);">094-278-3446</p>
+     </div>
+        <a href="https://github.com/Kiastisak8" target="_blank" rel="noopener noreferrer" class="block text-center p-8 rounded-2xl transition hover:-translate-y-1 shadow-sm" style="background: rgb(255, 255, 255);">
+  <i data-lucide="github" class="w-8 h-8 mx-auto mb-4"></i>
+  <p class="text-sm mb-1" style="color: rgb(153, 153, 153);">GitHub</p>
+  <p class="font-medium" style="color: rgb(26, 26, 26);"></p>
+</a>
+    <a href="https://www.linkedin.com/in/kiastisak-yudyan" target="_blank" rel="noopener noreferrer" class="block text-center p-8 rounded-2xl transition hover:-translate-y-1 shadow-sm" style="background: rgb(255, 255, 255);">
+  <i data-lucide="linkedin" class="w-8 h-8 mx-auto mb-4"></i>
+  <p class="text-sm mb-1" style="color: rgb(153, 153, 153);">LinkedIn</p>
+  <p class="font-medium" style="color: rgb(26, 26, 26);"></p>
+    </a>
+    </div>
+   </section>
+  </main>
+
+  <footer class="text-center py-8 border-t border-black/5" style="background: rgb(232, 226, 218);">
+   <p class="text-sm" style="color: rgb(153, 153, 153);">© 2026 Kiastisak Yudyan — All Rights Reserved.</p>
+  </footer>
+
+  <script>
+        const galleryIndex = { 1: 0, 2: 0 };
+        const galleryCount = { 1: 5, 2: 5 };
+
+        function showSection(name) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById('sec-' + name).classList.add('active');
+            document.querySelectorAll('.nav-link').forEach(b => b.classList.remove('active'));
+            const btns = document.querySelectorAll('.nav-link');
+            const map = { home: 0, projects: 1, about: 2, skills: 3 };
+            if (map[name] !== undefined) btns[map[name]].classList.add('active');
+        }
+
+        function showProjectDetail(num) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById('sec-project' + num).classList.add('active');
+            galleryIndex[num] = 0;
+            updateGallery(num);
+        }
+
+        function slideGallery(num, dir) {
+            galleryIndex[num] = (galleryIndex[num] + dir + galleryCount[num]) % galleryCount[num];
+            updateGallery(num);
+        }
+
+        function updateGallery(num) {
+            const container = document.getElementById('gallery-' + num);
+            const imgs = container.querySelectorAll('.gallery-img');
+            imgs.forEach((img, i) => img.classList.toggle('active', i === galleryIndex[num]));
+            const dots = document.getElementById('gallery-' + num + '-dots');
+            dots.innerHTML = '';
+            for (let i = 0; i < galleryCount[num]; i++) {
+                const dot = document.createElement('button');
+                dot.className = 'w-2.5 h-2.5 rounded-full transition ' + (i === galleryIndex[num] ? 'bg-stone-800 scale-125' : 'bg-stone-300');
+                dot.onclick = () => { galleryIndex[num] = i; updateGallery(num); };
+                dots.appendChild(dot);
+            }
+        }
+
+        updateGallery(1);
+        updateGallery(2);
+        lucide.createIcons();
+    </script>
+</body>
+</html>
